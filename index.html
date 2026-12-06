@@ -184,13 +184,30 @@ h1{letter-spacing:.2px}
 .mh{display:flex;align-items:center;gap:8px;margin-top:12px;padding-top:4px}
 .mh b{flex:1}.mh span{color:var(--mut);font-size:14px}
 [data-sec="eat"]{--scr:var(--c2r)}[data-sec="fav"]{--scr:var(--c5r)}[data-sec="zr"]{--scr:var(--c4r)}
+#n5{--scr:var(--c5r)}[data-c="zr"]{--scr:var(--c4r)}
+nav button{font-size:10.5px}
+.dnav svg{width:22px;height:22px}
+#cal{position:fixed;inset:0;background:rgba(10,15,40,.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);z-index:22;display:none;align-items:center;justify-content:center;padding:16px}
+#cal.on{display:flex}
+.cpanel{width:100%;max-width:380px;background:var(--card);border:1px solid var(--glass-b);border-radius:28px;padding:16px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.cph{display:flex;align-items:center;justify-content:space-between}.cph b{font-size:19px}
+.cph button{width:40px;height:40px;border-radius:50%;font-size:26px;line-height:1;color:var(--ac)}.cph button:disabled{opacity:.3}
+.cg{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:10px}
+.cg .wd{font-style:normal;text-align:center;color:var(--mut);font-size:12px}
+.cd{aspect-ratio:1;border-radius:50%;font-weight:600;background:var(--glass2);border:1px solid var(--glass-b)}
+.cd.tr{background:linear-gradient(135deg,var(--ok),#34d399);color:#fff;border-color:transparent}
+.cd.sel{box-shadow:0 0 0 2.5px var(--ac)}
+.cd.now:not(.tr){border-color:var(--ac)}
+.cd:disabled{opacity:.3}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--ok);vertical-align:-1px}
 </style>
 </head>
 <body>
 <main id="app"></main>
 <div id="tm"><div class="t" id="tt">1:30</div><div class="p"><i id="tp"></i></div><button data-a="trestart" aria-label="Neu starten">↻</button><button data-a="tadd">+15 s</button><button data-a="tskip">Stopp</button></div>
+<div id="cal"><div class="cpanel" id="cp"></div></div>
 <div id="scan"><div id="rd"></div><p id="sm"></p><button class="btn" data-a="scanx">Abbrechen</button></div>
-<nav><button data-a="tab" data-v="t" id="n1">Training</button><button data-a="tab" data-v="c" id="n3">Cardio</button><button data-a="tab" data-v="k" id="n2">Kalorien</button><button data-a="tab" data-v="s" id="n4">Statistik</button></nav>
+<nav><button data-a="tab" data-v="t" id="n1">Training</button><button data-a="tab" data-v="c" id="n3">Cardio</button><button data-a="tab" data-v="k" id="n2">Kalorien</button><button data-a="tab" data-v="s" id="n4">Statistik</button><button data-a="tab" data-v="p" id="n5">Profil</button></nav>
 <script>
 var K='gymlog1',day='',vd='',S=null,end=0,total=90,actx=null,$=function(q){return document.getElementById(q)};
 try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
@@ -259,10 +276,10 @@ function anim(n){var e=EX[n],t=e[0],M=MV[t],a=M[0],b=M[1],
  wt=function(r){return '<circle r="4.5" fill="var(--c2)" stroke="none" cx="'+(r?100-a[8]:a[8])+'" cy="'+a[9]+'">'+an('cx',8,r)+an('cy',9)+'</circle>'},
  body=ln(1,2)+ln(1,3)+ln(3,4)+ln(2,5)+ln(5,6)+(M[2]?ln(1,3,1)+ln(3,4,1)+wt(1):'');
  return '<div class="an"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="'+(PRP[t]||'M8 95h84')+'" opacity=".45"/>'+body+'<circle r="7" cx="'+a[0]+'" cy="'+a[1]+'">'+an('cx',0)+an('cy',1)+'</circle>'+wt()+'</svg><p class="tip">'+e[1]+'</p><a class="ghost" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query='+encodeURIComponent(n+' Ausführung')+'">Video suchen ↗</a></div>'}
-IC.chart=sv('<path d="M4 20V4M4 20h16M8 16l4-5 3 3 5-7"/>');
+IC.chart=sv('<path d="M4 20V4M4 20h16M8 16l4-5 3 3 5-7"/>');IC.user=sv('<path d="M20 21a8 8 0 0 0-16 0M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/>');IC.cal=sv('<path d="M4 7h16M8 3v4M16 3v4M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/>');
 var MEALS=['Frühstück','Mittag','Abend','Snacks'];
 function shiftD(s,n){var p=s.split('-'),x=new Date(+p[0],p[1]-1,+p[2]+n);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')}
-function dnav(){var lab=vd==day?'Heute':vd==shiftD(day,-1)?'Gestern':dl(vd)+vd.slice(0,4);return '<div class="dnav"><button data-a="dprev" aria-label="Vortag">‹</button><b>'+lab+'</b><button data-a="dnext"'+(vd>=day?' disabled':'')+' aria-label="Nächster Tag">›</button></div>'}
+function dnav(){var lab=vd==day?'Heute':vd==shiftD(day,-1)?'Gestern':dl(vd)+vd.slice(0,4);return '<div class="dnav"><button data-a="dprev" aria-label="Vortag">‹</button><b>'+lab+'</b><button data-a="dnext"'+(vd>=day?' disabled':'')+' aria-label="Nächster Tag">›</button><button data-a="calopen" aria-label="Kalender">'+IC.cal+'</button></div>'}
 function curMt(){if(S.mt!=null)return S.mt;var h=new Date().getHours();return h<10?0:h<15?1:h<20?2:3}
 function mtChips(){var c=curMt();return '<div class="chips" style="margin:8px 0 4px">'+MEALS.map(function(g,i){return '<button class="chip'+(c==i?' on':'')+'" data-a="mt" data-v="'+i+'">'+g+'</button>'}).join('')+'</div><button class="ghost" style="padding:2px 4px" data-a="cpy">Einträge vom Vortag kopieren</button>'}
 function eatCards(td){var h='<div class="card sec" data-sec="eat"><h2>Gegessen</h2>';
@@ -278,14 +295,31 @@ function favCard(){var h='<div class="card sec" data-sec="fav"><h2>Favoriten</h2
 function sug(n){var l=S.hist.filter(function(q){return q.n==n}).sort(function(p,q){return p.d<q.d?1:-1})[0];if(!l)return null;var w=l.w,r=l.r;if(r>=10){var inc=w<20?1:2.5;return{w:Math.round((w+inc)*10)/10,r:8,t:'+'+fmt(inc)+' kg'}}return{w:w,r:r+1,t:'+1 Wdh.'}}
 function sgHint(n,i){var g=sug(n);return g?'<p class="hint">Vorschlag: <b>'+fmt(g.w)+' kg × '+g.r+'</b> ('+g.t+') <button class="ghost" style="padding:2px 8px;color:var(--ac)" data-a="sugg" data-e="'+i+'">Übernehmen</button></p>':''}
 function zrCard(){var z=S.zr,w=S.bw,ch=function(a,o,c){return '<div class="chips" style="margin:6px 0">'+o.map(function(x){return '<button class="chip'+(c==x[0]?' on':'')+'" data-a="'+a+'" data-v="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div>'},
- h='<div class="card sec" data-sec="zr"><h2>Zielrechner</h2><p class="sub" style="margin:4px 0">Berechnet dein Kalorienziel und wann du dein Zielgewicht erreichst. Dein aktuelles Gewicht ('+fmt(w)+' kg) kommt aus der Statistik.</p>'+ch('zsex',[['m','Mann'],['f','Frau']],z.sex)+'<div class="f4" style="grid-template-columns:repeat(3,1fr)"><label class="sub" style="margin:0">Alter<input id="z1" type="number" inputmode="numeric" value="'+z.age+'"></label><label class="sub" style="margin:0">Größe in cm<input id="z2" type="number" inputmode="numeric" value="'+z.h+'"></label><label class="sub" style="margin:0">Ziel in kg<input id="z3" type="number" inputmode="decimal" value="'+(z.tg||'')+'"></label></div><p class="sub" style="margin:10px 0 0">Aktivität im Alltag</p>'+ch('zact',[[1.4,'wenig'],[1.55,'mittel'],[1.75,'hoch']],z.act)+'<p class="sub" style="margin:4px 0 0">Tempo pro Woche</p>'+ch('zrate',[[0.25,'0,25 kg'],[0.5,'0,5 kg'],[0.75,'0,75 kg']],z.rate)+'<button class="btn" style="width:100%" data-a="zrgo">Berechnen</button>';
+ h='<div class="card" data-c="zr"><h2>Zielrechner</h2><p class="sub" style="margin:4px 0">Berechnet dein Kalorienziel und wann du dein Zielgewicht erreichst. Dein aktuelles Gewicht ('+fmt(w)+' kg) kommt aus der Statistik.</p>'+ch('zsex',[['m','Mann'],['f','Frau']],z.sex)+'<div class="f4" style="grid-template-columns:repeat(3,1fr)"><label class="sub" style="margin:0">Alter<input id="z1" type="number" inputmode="numeric" value="'+z.age+'"></label><label class="sub" style="margin:0">Größe in cm<input id="z2" type="number" inputmode="numeric" value="'+z.h+'"></label><label class="sub" style="margin:0">Ziel in kg<input id="z3" type="number" inputmode="decimal" value="'+(z.tg||'')+'"></label></div><p class="sub" style="margin:10px 0 0">Aktivität im Alltag</p>'+ch('zact',[[1.4,'wenig'],[1.55,'mittel'],[1.75,'hoch']],z.act)+'<p class="sub" style="margin:4px 0 0">Tempo pro Woche</p>'+ch('zrate',[[0.25,'0,25 kg'],[0.5,'0,5 kg'],[0.75,'0,75 kg'],[1,'1 kg']],z.rate)+'<button class="btn" style="width:100%" data-a="zrgo">Berechnen</button>';
  if(!(z.age>0&&z.h>0&&z.tg>0))return h+'<p class="sub" style="margin:10px 0 0">Trag Alter, Größe und Zielgewicht ein.</p></div>';
  var bmr=10*w+6.25*z.h-5*z.age+(z.sex=='m'?5:-161),tdee=bmr*z.act,df=Math.abs(w-z.tg);
  if(df<.1)return h+'<p class="sub" style="margin:10px 0 0">Du bist schon bei deinem Zielgewicht. Zum Halten brauchst du etwa <b>'+Math.round(tdee)+' kcal</b> am Tag.</p></div>';
  var dir=z.tg<w?-1:1,adj=Math.round(z.rate*7700/7),tk=Math.round(tdee+dir*adj),wk=df/z.rate,dt=new Date();dt.setDate(dt.getDate()+Math.round(wk*7));
  h+='<div class="it" style="display:block"><b>Grundumsatz:</b> ca. '+Math.round(bmr)+' kcal<br><b>Gesamtumsatz:</b> ca. '+Math.round(tdee)+' kcal<br><b>Empfohlenes Tagesziel:</b> ca. '+tk+' kcal ('+(dir<0?'−':'+')+adj+' kcal pro Tag)<br><b>Zieldatum:</b> etwa '+dt.toLocaleDateString('de-DE')+' (in '+Math.round(wk)+' Wochen, '+fmt(Math.round(df*10)/10)+' kg '+(dir<0?'abnehmen':'zunehmen')+')</div>';
  if(dir<0&&tk<bmr)h+='<p class="sub" style="color:#d6453d;margin:6px 0 0">Dieses Ziel liegt unter deinem Grundumsatz. Wähle ein langsameres Tempo.</p>';
+ if(dir<0&&z.rate>=1)h+='<p class="sub" style="color:#d6453d;margin:6px 0 0">1 kg pro Woche ist ein sehr schnelles Tempo mit großem Kalorienunterschied. Das passt nur für wenige. Achte auf genug Eiweiß und Energie.</p>';
  return h+'<button class="btn alt" style="width:100%;margin-top:8px" data-a="zrset" data-k="'+tk+'">'+tk+' kcal als Tagesziel übernehmen</button><p class="sub" style="margin:8px 0 0;font-size:14px">Richtwerte nach Mifflin-St-Jeor, 7.700 kcal pro kg Körpergewicht. Keine medizinische Beratung.</p></div>'}
+function bkCard(){return '<div class="card"><h2>Daten sichern</h2><p class="sub" style="margin:4px 0 8px">Sichere Pläne, Gewichte und Verlauf als Text, z. B. in Notizen. Mit „Wiederherstellen“ spielst du ihn wieder ein, etwa auf einem neuen Handy.</p><div class="add"><button class="btn alt" style="flex:1" data-a="bkup">Backup erstellen</button><button class="btn" style="flex:1" data-a="brest">Wiederherstellen</button></div><textarea id="bk" class="sq" rows="3" placeholder="Backup-Text hier einfügen" style="margin-top:8px"></textarea><p class="sub" id="bm" style="margin:6px 0 0;font-size:14px"></p></div>'}
+function rP(){var sp=S.sp,sum=sp.p+sp.f+sp.c;
+ return '<h1 class="h1">'+bd('user','c5')+'Profil</h1><p class="sub">Deine Daten und Ziele an einem Ort.</p>'
+ +'<div class="card"><h2>Körpergewicht</h2><p class="sub" style="margin:4px 0 0">Aktuell <b>'+fmt(S.bw)+' kg</b>. Trag hier dein neues Gewicht ein, der Verlauf erscheint in der Statistik.</p><div class="add"><input id="wg" type="number" inputmode="decimal" placeholder="Gewicht heute in kg"><button class="btn" data-a="wadd">Eintragen</button></div></div>'
+ +'<div class="card"><h2>Tagesziel</h2><p class="sub" style="margin:4px 0 0">Kalorien pro Tag ohne Sport. Der Verbrauch durch Sport kommt dazu.</p><div class="add"><input id="gl" type="number" inputmode="numeric" value="'+S.goal+'"><button class="btn" data-a="goal">Speichern</button></div></div>'
+ +'<div class="card"><h2>Nährstoffverteilung</h2><div class="f4" style="grid-template-columns:repeat(3,1fr);margin-top:8px"><label class="sub" style="margin:0">Eiweiß %<input id="s1" type="number" inputmode="numeric" value="'+sp.p+'"></label><label class="sub" style="margin:0">KH %<input id="s2" type="number" inputmode="numeric" value="'+sp.c+'"></label><label class="sub" style="margin:0">Fett %<input id="s3" type="number" inputmode="numeric" value="'+sp.f+'"></label></div>'+(sum!=100?'<p class="sub" style="color:#d6453d;margin:8px 0 0">Summe: '+sum+' %. Sie sollte 100 % ergeben.</p>':'')+'<button class="btn alt" style="width:100%;margin-top:8px" data-a="split">Verteilung speichern</button><p class="sub" style="margin:8px 0 0;font-size:14px">Daraus ergeben sich deine Ziele in Gramm im Kalorien-Tab.</p></div>'
+ +zrCard()+bkCard()}
+var calY=0,calM=0;
+function openCal(){var q=vd.split('-');calY=+q[0];calM=+q[1]-1;$('cal').className='on';drawCal()}
+function closeCal(){$('cal').className=''}
+function drawCal(){var tr={};S.food.forEach(function(f){tr[f.d]=1});
+ var N=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'],pm=function(n){return String(n).padStart(2,'0')},ym=calY+'-'+pm(calM+1),off=(new Date(calY,calM,1).getDay()+6)%7,dn=new Date(calY,calM+1,0).getDate(),
+ h='<div class="cph"><button data-a="calprev" aria-label="Voriger Monat">‹</button><b>'+N[calM]+' '+calY+'</b><button data-a="calnext"'+(ym>=day.slice(0,7)?' disabled':'')+' aria-label="Nächster Monat">›</button></div><div class="cg">'+['Mo','Di','Mi','Do','Fr','Sa','So'].map(function(x){return '<i class="wd">'+x+'</i>'}).join('');
+ for(var i=0;i<off;i++)h+='<i></i>';
+ for(var d=1;d<=dn;d++){var ds=ym+'-'+pm(d);h+='<button class="cd'+(tr[ds]?' tr':'')+(ds==vd?' sel':'')+(ds==day?' now':'')+'" data-a="calday" data-d="'+ds+'"'+(ds>day?' disabled':'')+'>'+d+'</button>'}
+ $('cp').innerHTML=h+'</div><p class="sub" style="margin:12px 0 0;font-size:14px"><span class="dot"></span> Grün: Essen eingetragen</p><div class="add"><button class="btn alt" style="flex:1" data-a="calnow">Heute</button><button class="btn" style="flex:1" data-a="calx">Schließen</button></div>'}
 function dl(d){var p=d.split('-');return p[2]+'.'+p[1]+'.'}
 function ordSec(h){var i=h.indexOf('<div class="card sec');if(i<0)return h;var head=h.slice(0,i),m={};h.slice(i).split(/(?=<div class="card sec)/).forEach(function(p){m[/data-sec="(\w+)"/.exec(p)[1]]=p});var o=(S.korder||[]).filter(function(k){return m[k]});Object.keys(m).forEach(function(k){if(o.indexOf(k)<0)o.push(k)});return head+o.map(function(k){return m[k]}).join('')}
 function lc(p,c,id){
@@ -313,7 +347,7 @@ function rS(){
   var rm=0,prs={};all.forEach(function(q){if(rm>0&&q.e>rm)prs[q.d]=1;if(q.e>rm)rm=q.e});h+='<select id="se" class="sq" style="margin-top:8px">'+names.map(function(n){return '<option'+(n==st.ex?' selected':'')+'>'+esc(n)+'</option>'}).join('')+'</select>'+chips('stm',[['w','Max-Gewicht'],['e','1RM (geschätzt)'],['v','Volumen']],st.m)+lc(pe,'c2','g2')+'<p class="sub" style="margin:4px 0 0">Zuletzt <b>'+fmt(la)+' kg</b> · Bestwert <b>'+fmt(best)+' kg</b>'+(pe.length>1?' · '+(dd>0?'+':'')+fmt(dd)+' kg seit dem Start':'')+'</p>';
   all.slice(-8).reverse().forEach(function(q){h+='<div class="it"><div>'+(prs[q.d]?'🏆 ':'')+dl(q.d)+' <b>'+fmt(q.w)+' kg × '+q.r+'</b><br><span>Volumen '+Math.round(q.v).toLocaleString('de-DE')+' kg · 1RM ≈ '+fmt(q.e)+' kg</span></div><button class="ghost" data-a="hdel" data-d="'+q.d+'" data-n="'+esc(q.n)+'">Löschen</button></div>'})}
  h+='<p class="sub" style="margin:10px 0 0;font-size:14px">1RM (geschätzt) nach Epley: Gewicht × (1 + Wdh. ÷ 30). Der Verlauf wächst mit jedem beendeten Training.</p></div>';
- return h+sess()+'<div class="card"><h2>Daten sichern</h2><p class="sub" style="margin:4px 0 8px">Sichere Pläne, Gewichte und Verlauf als Text, z. B. in Notizen. Mit „Wiederherstellen“ spielst du ihn wieder ein, etwa auf einem neuen Handy.</p><div class="add"><button class="btn alt" style="flex:1" data-a="bkup">Backup erstellen</button><button class="btn" style="flex:1" data-a="brest">Wiederherstellen</button></div><textarea id="bk" class="sq" rows="3" placeholder="Backup-Text hier einfügen" style="margin-top:8px"></textarea><p class="sub" id="bm" style="margin:6px 0 0;font-size:14px"></p></div>'}
+ return h+sess()}
 function dropHist(f){var keep=S.hist.filter(function(q){return !f(q)}),rm=S.hist.filter(f);S.hist=keep;rm.forEach(function(q){var r=keep.filter(function(x){return x.n==q.n}).sort(function(p,z){return p.d<z.d?1:-1})[0];if(r)S.last[q.n]={w:r.w,r:r.r};else delete S.last[q.n]})}
 function sess(){var m={};S.hist.forEach(function(q){var o=m[q.d]||(m[q.d]={n:0,v:0});o.n++;o.v+=q.v});var ds=Object.keys(m).sort().reverse().slice(0,5);if(!ds.length)return '';
  return '<div class="card"><h2>Beendete Trainings</h2>'+ds.map(function(d){return '<div class="it"><div>'+dl(d)+' <b>'+m[d].n+' Übungen</b><br><span>Volumen '+Math.round(m[d].v).toLocaleString('de-DE')+' kg</span></div><button class="ghost" data-a="sdel" data-d="'+d+'">Löschen</button></div>'}).join('')+'<p class="sub" style="margin:8px 0 0;font-size:14px">Löschen entfernt das Training aus der Statistik und den geschätzten Kalorienverbrauch aus dem Cardio-Tab.</p></div>'}
@@ -343,6 +377,7 @@ function mcGo(){var m=S.mc,F=m.sel.map(lf).filter(Boolean);if(!F.length){m.res=n
 function mc(rk,rp,rc,rf){MR=[rp,rc,rf];var m=S.mc,r=m.res,h='<div class="card sec" data-sec="mc"><h2>Mahlzeit-Rechner</h2><p class="sub" style="margin:4px 0 8px">Wähle Lebensmittel und wie viel Eiweiß, KH und Fett du willst. Ich rechne die Gramm aus.</p><input id="mq" class="sq" placeholder="Lebensmittel suchen und hinzufügen" autocomplete="off"><div id="mres"></div>';
  h+='<div class="chips" style="margin:10px 0 0">'+(m.sel.length?m.sel.map(function(n,i){return '<button class="chip on" data-a="mcdel" data-i="'+i+'">'+esc(n)+' ✕</button>'}).join(''):'<span>Noch nichts gewählt.</span>')+'</div>';
  h+='<div class="f4" style="grid-template-columns:repeat(3,1fr);margin-top:6px"><label class="sub" style="margin:0">Eiweiß g<input id="m1" type="number" inputmode="decimal" value="'+m.t[0]+'"></label><label class="sub" style="margin:0">KH g<input id="m2" type="number" inputmode="decimal" value="'+m.t[1]+'"></label><label class="sub" style="margin:0">Fett g<input id="m3" type="number" inputmode="decimal" value="'+m.t[2]+'"></label></div>';
+ h+='<div class="chips" style="margin:10px 0 0">Noch offen:'+[1,2,3,4].map(function(v){return '<button class="chip'+((S.meals||2)==v?' on':'')+'" data-a="meals" data-v="'+v+'">'+v+(v==1?' Mahlzeit':' Mahlzeiten')+'</button>'}).join('')+'</div>';
  h+='<div class="add"><button class="btn alt" data-a="mcfill">Rest von heute</button><button class="btn" data-a="mcgo" style="flex:1">Berechnen</button></div>';
  if(r){if(!r.items.length)h+='<p class="sub" style="margin:10px 0 0">Mit diesen Lebensmitteln lässt sich das Ziel nicht abbilden.</p>';else h+='<div class="it" style="gap:10px"><div>'+r.items.map(function(y){return '<b>'+y.g+' g</b> '+esc(y.n)}).join('<br>')+'<br><span>Ergebnis: '+Math.round(r.P)+' g Eiweiß (Ziel '+m.t[0]+') · '+Math.round(r.C)+' g KH (Ziel '+m.t[1]+') · '+Math.round(r.F)+' g Fett (Ziel '+m.t[2]+') · '+Math.round(r.K)+' kcal</span></div><button class="btn" data-a="mclog">Eintragen</button></div><p class="sub" style="margin:8px 0 0;font-size:14px">Mit wenigen Lebensmitteln lassen sich nicht immer alle drei Ziele genau treffen. Mehr passende Lebensmittel bringen dich näher ran.</p>'}
  return h+'</div>'}
@@ -382,7 +417,7 @@ function rT(){
 function rC(){
  var cd=S.cardio.filter(function(c){return c.d==day}),bt=0;cd.forEach(function(c){bt+=c.k});
  var h='<h1 class="h1">'+bd('heart','c2')+'Cardio &amp; Kraft</h1><div class="card hero" style="background:linear-gradient(135deg,#ff7a2f,#ec4899)"><div class="num big">'+bt+'</div><div>kcal heute verbrannt</div></div>';
- h+='<div class="card"><h2>Cardio eintragen</h2><div class="cf"><select id="ca">'+ACT.map(function(a,i){return '<option value="'+i+'">'+a[0]+'</option>'}).join('')+'</select><input id="cm" type="number" inputmode="numeric" placeholder="Minuten"><button class="btn" data-a="addcardio">OK</button></div><div class="g" style="margin-top:10px">Körpergewicht <input id="bw" type="number" inputmode="decimal" value="'+S.bw+'"> kg <button class="btn alt" data-a="bw">Speichern</button></div><p class="sub" style="margin:10px 0 0">Schätzung: MET-Wert × Körpergewicht × Zeit. Krafttraining rechne ich mit MET 5 und der Dauer vom ersten bis zum letzten Satz. Das sind Richtwerte.</p></div>';
+ h+='<div class="card"><h2>Cardio eintragen</h2><div class="cf"><select id="ca">'+ACT.map(function(a,i){return '<option value="'+i+'">'+a[0]+'</option>'}).join('')+'</select><input id="cm" type="number" inputmode="numeric" placeholder="Minuten"><button class="btn" data-a="addcardio">OK</button></div><div class="g" style="margin-top:10px">Körpergewicht: <b>'+fmt(S.bw)+' kg</b> <button class="btn alt" data-a="tab" data-v="p">Im Profil ändern</button></div><p class="sub" style="margin:10px 0 0">Schätzung: MET-Wert × Körpergewicht × Zeit. Krafttraining rechne ich mit MET 5 und der Dauer vom ersten bis zum letzten Satz. Das sind Richtwerte.</p></div>';
  h+='<div class="card"><h2>Heute</h2>';
  if(!cd.length)h+='<p class="sub">Noch nichts eingetragen. Beende ein Training oder trag Cardio ein.</p>';
  cd.forEach(function(c){h+='<div class="it"><div>'+esc(c.n)+'<br><span>'+fmt(c.m)+' min · '+c.k+' kcal</span></div><button class="ghost" data-a="delcardio" data-id="'+c.id+'">Löschen</button></div>'});
@@ -396,19 +431,18 @@ function rK(){
  var sp=S.sp,sum=sp.p+sp.f+sp.c,tp=cap*sp.p/400,tc=cap*sp.c/400,tf=cap*sp.f/900,mb=function(n,v,t,ov,cc){var q=t?Math.min(100,v/t*100):0;return '<div style="margin-top:12px"><div class="hd"><b>'+n+'</b><span class="sub" style="margin:0">'+rd(v)+' / '+Math.round(t)+' g</span></div><div class="bar" style="margin:4px 0 0"><i class="'+(ov&&v>t?'over':'')+'" style="width:'+q+'%;background:'+(ov&&v>t?'#d6453d':'var(--'+cc+')')+'"></i></div></div>'};
  var h='<h1 class="h1">'+bd('flame','c3')+(vd==day?'Heute':'Kalorien')+'</h1><p class="sub">Ziel: '+S.goal+' kcal + Verbrauch durch Sport. Abschnitte gedrückt halten und ziehen zum Sortieren.</p>'+dnav();
  h+='<div class="card sec hero" data-sec="hero"><div class="num big">'+Math.abs(left)+'</div><div>'+(left>=0?'kcal übrig':'kcal über dem Ziel')+'</div><div class="bar"><i class="'+(left<0?'over':'')+'" style="width:'+pc+'%"></i></div><div class="mac"><span>Gegessen <b>'+kc+' kcal</b></span><span>Sport <b>+'+bn+' kcal</b></span></div></div>';
- h+='<div class="card sec" data-sec="nutr"><h2>Nährstoffe</h2>'+mb('Eiweiß',pr,tp,0,'c1')+mb('Kohlenhydrate',ch,tc,1,'c2')+mb('Fett',fa,tf,1,'c3')+'<div class="f4" style="grid-template-columns:repeat(3,1fr);margin-top:16px"><label class="sub" style="margin:0">Eiweiß %<input id="s1" type="number" inputmode="numeric" value="'+sp.p+'"></label><label class="sub" style="margin:0">KH %<input id="s2" type="number" inputmode="numeric" value="'+sp.c+'"></label><label class="sub" style="margin:0">Fett %<input id="s3" type="number" inputmode="numeric" value="'+sp.f+'"></label></div>'+(sum!=100?'<p class="sub" style="color:#d6453d;margin:8px 0 0">Summe: '+sum+' %. Sie sollte 100 % ergeben.</p>':'')+'<button class="btn alt" style="width:100%;margin-top:8px" data-a="split">Verteilung speichern</button><p class="sub" style="margin:8px 0 0;font-size:14px">Ziele in Gramm: Kalorien (inkl. Sport) × Anteil, geteilt durch 4 kcal pro g Eiweiß und Kohlenhydrate bzw. 9 kcal pro g Fett.</p></div>';
- h+=sg(left,tp-pr,tc-ch,tf-fa);
+ h+='<div class="card sec" data-sec="nutr"><h2>Nährstoffe</h2>'+mb('Eiweiß',pr,tp,0,'c1')+mb('Kohlenhydrate',ch,tc,1,'c2')+mb('Fett',fa,tf,1,'c3')+'<p class="sub" style="margin:12px 0 0;font-size:14px">Ziele in Gramm: Kalorien (inkl. Sport) × Anteil, geteilt durch 4 kcal pro g Eiweiß und Kohlenhydrate bzw. 9 kcal pro g Fett. Die Verteilung änderst du im Profil.</p></div>';
  h+=mc(left,tp-pr,tc-ch,tf-fa);
  h+='<div class="card sec" data-sec="log"><h2>Lebensmittel eintragen</h2>'+mtChips()+'<button class="btn alt" style="width:100%;margin-top:8px" data-a="scan">📷 Barcode scannen</button><p class="sub" id="fm" style="margin:6px 0 0;font-size:14px"></p><input id="sq" class="sq" placeholder="Suchen, z. B. Haferflocken" autocomplete="off" style="margin-top:8px"><div id="res"></div><div class="f2"><input id="fn" placeholder="Name"><input id="fg" type="number" inputmode="decimal" placeholder="Gramm"></div><div class="f4"><input id="fk" type="number" inputmode="decimal" placeholder="kcal"><input id="fp" type="number" inputmode="decimal" placeholder="Eiweiß"><input id="fc" type="number" inputmode="decimal" placeholder="KH"><input id="ff" type="number" inputmode="decimal" placeholder="Fett"></div><button class="btn" style="width:100%;margin-top:8px" data-a="addfood">Eintragen</button><p class="sub" style="margin:8px 0 0;font-size:14px">Nährwerte immer pro 100 g. Eigene Lebensmittel werden gespeichert und tauchen später in der Suche auf.</p>';
  h+='</div>'+eatCards(td)+favCard();
- return ordSec(h+zrCard()+'<div class="card sec g" data-sec="goal">Tagesziel <input id="gl" type="number" inputmode="numeric" value="'+S.goal+'"> kcal <button class="btn alt" data-a="goal">Speichern</button></div>');
+ return ordSec(h);
 }
-var TC={'Körpergewicht':'c1','Übungsfortschritt':'c2','Beendete Trainings':'c4','Daten sichern':'c5','Cardio eintragen':'c2','Heute':'c3','Neuer Trainingstag':'c4'};
+var TC={'Tagesziel':'c3','Nährstoffverteilung':'c5','Körpergewicht':'c1','Übungsfortschritt':'c2','Beendete Trainings':'c4','Daten sichern':'c5','Cardio eintragen':'c2','Heute':'c3','Neuer Trainingstag':'c4'};
 function tint(){try{[].forEach.call(document.querySelectorAll('#app .card'),function(c){var h=c.querySelector('h2'),k=h&&TC[h.textContent.trim()];if(k)c.style.setProperty('--scr','var(--'+k+'r)')})}catch(e){}}
 function render(){
- $('n1').innerHTML=IC.dumb+'Training';$('n3').innerHTML=IC.heart+'Cardio';$('n2').innerHTML=IC.flame+'Kalorien';$('n4').innerHTML=IC.chart+'Statistik';
- ['t','c','k','s'].forEach(function(t,i){$('n'+[1,3,2,4][i]).className=S.tab==t?'on':''});
- $('app').innerHTML=S.tab=='t'?rT():S.tab=='c'?rC():S.tab=='s'?rS():rK();tint();
+ $('n1').innerHTML=IC.dumb+'Training';$('n3').innerHTML=IC.heart+'Cardio';$('n2').innerHTML=IC.flame+'Kalorien';$('n4').innerHTML=IC.chart+'Statistik';$('n5').innerHTML=IC.user+'Profil';
+ ['t','c','k','s','p'].forEach(function(t,i){$('n'+[1,3,2,4,5][i]).className=S.tab==t?'on':''});
+ $('app').innerHTML=S.tab=='t'?rT():S.tab=='c'?rC():S.tab=='s'?rS():S.tab=='p'?rP():rK();tint();
 }
 function startT(sec){total=sec;end=Date.now()+sec*1000;$('tm').className='on';wake(1);tick()}
 function tick(){
@@ -478,6 +512,12 @@ document.addEventListener('click',function(ev){
  else if(a=='zrate'){S.zr.rate=+b.dataset.v}
  else if(a=='zrgo'){}
  else if(a=='zrset'){S.goal=+b.dataset.k}
+ else if(a=='calopen'){openCal();return}
+ else if(a=='calx'){closeCal();return}
+ else if(a=='calprev'){calM--;if(calM<0){calM=11;calY--}drawCal();return}
+ else if(a=='calnext'){if(calY+'-'+String(calM+1).padStart(2,'0')<day.slice(0,7)){calM++;if(calM>11){calM=0;calY++}}drawCal();return}
+ else if(a=='calday'){vd=b.dataset.d;closeCal()}
+ else if(a=='calnow'){vd=day;closeCal()}
  else if(a=='scan'){openScan();return}
  else if(a=='scanx'){closeScan();return}
  else if(a=='bkup'){doBackup();return}

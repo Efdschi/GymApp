@@ -46,4 +46,4 @@ Das gilt für dich und jeden Freund: Link schicken, einmal hinzufügen, fertig.
 ## Daten sichern (wichtig bei Updates)
 - Beim Hochladen neuer Dateien ins Repository werden die Daten auf dem Handy nicht angefasst. Sie liegen im Speicher der App auf dem Gerät.
 - Der Speicher hängt an der Adresse und am Einstiegspunkt: Safari-Tab und Home-Bildschirm-Icon haben getrennte Speicher. Öffne die App immer über das Icon.
-- Mach vor jedem Update ein Backup: Statistik → "Daten sichern" → "Backup erstellen" und den Text in Notizen speichern. Zum Zurückholen den Text einfügen und "Wiederherstellen" tippen.
+- Mach vor jedem Update ein Backup: Profil → "Daten sichern" → "Backup erstellen" und den Text in Notizen speichern. Zum Zurückholen den Text einfügen und "Wiederherstellen" tippen.
